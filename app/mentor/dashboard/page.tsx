@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "../../../lib/auth-context";
 import { signOut } from "firebase/auth";
@@ -130,7 +130,7 @@ const vaultIconColor: Record<string, { bg: string; color: string }> = {
 };
 
 // ── Main Page ─────────────────────────────────────────────────────────────────
-export default function MentorDashboard() {
+function MentorDashboard() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -939,5 +939,13 @@ export default function MentorDashboard() {
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
     </div>
+  );
+}
+
+export default function MentorDashboardPage() {
+  return (
+    <Suspense fallback={null}>
+      <MentorDashboard />
+    </Suspense>
   );
 }

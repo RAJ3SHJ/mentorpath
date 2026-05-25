@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "../../lib/auth-context";
@@ -8,7 +8,7 @@ import { signOut } from "firebase/auth";
 import { auth, db } from "../../lib/firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 
-export default function MentorLayout({ children }: { children: React.ReactNode }) {
+function MentorLayoutInner({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -124,5 +124,13 @@ export default function MentorLayout({ children }: { children: React.ReactNode }
       {/* Content */}
       <div style={{ marginLeft: 210, flex: 1, minHeight: "100vh" }}>{children}</div>
     </div>
+  );
+}
+
+export default function MentorLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--g50)" }}><p style={{ fontSize: 13, color: "var(--g400)" }}>Loading…</p></div>}>
+      <MentorLayoutInner>{children}</MentorLayoutInner>
+    </Suspense>
   );
 }

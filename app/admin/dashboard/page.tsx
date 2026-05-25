@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   collection, doc, getDocs, getDoc, setDoc, updateDoc,
@@ -78,7 +78,7 @@ function Toast({ msg, visible }: { msg: string; visible: boolean }) {
 }
 
 /* ── Page ── */
-export default function AdminDashboard() {
+function AdminDashboard() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [tab, setTab] = useState<"ov" | "men" | "lea" | "ass" | "vlt">("ov");
@@ -995,5 +995,14 @@ function VaultTab({ showToast }: { showToast: (m: string) => void }) {
         )}
       </Modal>
     </>
+  );
+}
+
+
+export default function AdminDashboardPage() {
+  return (
+    <Suspense fallback={null}>
+      <AdminDashboard />
+    </Suspense>
   );
 }
